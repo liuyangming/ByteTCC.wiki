@@ -171,7 +171,7 @@ public class AccountServiceImpl implements IAccountService, CompensableContextAw
 > 1） Confirm/Cancel阶段仅可以获取变量，而不能再新建/更新/删除变量；    
 > 2） 如果confirm/cancel阶段想知道其对应的try阶段是否执行成功，可以通过CompensableContext.isCurrentCompensableServiceTried()获知。    
 
-#### 四、可补偿型业务服的幂等性说明
+#### 四、可补偿型业务服务的幂等性说明
 **ByteTCC不要求service的实现逻辑具有幂等性**。事实上，ByteTCC也不推荐在业务层面保障业务操作幂等性，因为在业务层面实现幂等性，其复杂度非常高。因此ByteTCC在实现时也做了这方面的考虑。ByteTCC在TCC事务提交/回滚时，虽然也可能会多次调用confirm/cancel方法，但是ByteTCC可以确保每个confirm/cancel方法仅被"执行并提交"一次。所以，在使用ByteTCC时可以仅关注业务逻辑，而不必考虑事务相关的细节。    
 
 ###### 4.1、 “仅执行并提交一次”的说明：

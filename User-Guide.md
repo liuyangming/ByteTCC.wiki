@@ -63,7 +63,7 @@ public class AccountServiceImpl implements IAccountService {
 通过@Compensable注解定义的service为可补偿型service。@Compensable注解需要定义三个参数：    
 1）interfaceClass，必需。该值用于指定confirm/cancel针对的业务接口，该接口同时被用于校验confirm/confirm实现类。confirm/cancel实现类如果没有实现该业务接口则会被认为无效；    
 2）confirmableKey，可选。该值用于指定confirm实现类在容器中的beanId，若没有confirm逻辑则不必指定；    
-3）cancellableKey，可选。该值用于指定cancel实现类在容器中的beanId，若没有cancel逻辑则不必指定；    
+3）cancellableKey，可选。该值用于指定cancel实现类在容器中的beanId，若没有cancel逻辑则不必指定；注意：若try阶段执行了写操作则必须有相应的取消逻辑；    
 
 ###### 3.2、confirm实现类
 ```java

@@ -190,7 +190,6 @@ public class AccountServiceImpl implements IAccountService, CompensableContextAw
 > 注意：    
 > 1）相对于TCC模式模式，业务补偿模式并不需要Confirm操作；    
 > 2）并非所有的业务操作，都能提供出相应的反向操作；    
-> 3）全局事务回滚时执行取消操作，造成当前TCC事务（无效事务）相对普通事务而言，占用了更多资源（如，Try阶段/Cancel阶段都需要操作数据库）;    
 
 #### 七、ByteTCC对dubbo集群的支持
 ByteTCC支持dubbo集群环境。当consumer端向provider端（集群环境）发起请求时，ByteTCC使用random负载均衡策略将请求随机发送到一个provider实例上。    

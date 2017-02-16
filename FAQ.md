@@ -11,4 +11,4 @@
 #### 三、兼容JTA会不会导致ByteTCC性能低下？
 > 1、JTA（Java Transaction API）仅是一套接口而已，并不会直接造成性能问题，各JTA实现的性能是否低下更关键的还是取决于各自的实现方式；    
 > 2、JavaEE平台中的事务可分为LocalTransaction、XATransaction两种：1）LocalTransaction，即本地事务，通过ResourceManager直接支持来实现，例如可以通过java.sql.Connection的commit()和rollback()方法提交和回滚的事务就属于LocalTransaction；2）XATransaction，即分布式事务，基于两阶段事务提交机制实现的事务。这两种事务中，只有XATransaction属于分布式事务范畴，也网上争议较多的，因为使用2pc机制，所以性能较差。    
-> 3、ByteTCC仅使用LocalTransaction来管理各阶段（Try/Confirm/Cancel）service参与的普通事务，并没有使用XATransaction，所以不会因为兼容JTA而造成性能低下。    
+> 3、**ByteTCC仅使用LocalTransaction来管理各阶段（Try/Confirm/Cancel）service参与的普通事务，并没有使用XATransaction，所以不会因为兼容JTA而造成性能低下**。    

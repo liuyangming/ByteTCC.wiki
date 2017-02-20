@@ -16,4 +16,5 @@
 #### 四、"Only compensable transaction can propagate its transaction context to the remote node!"异常如何处理？
 > 使用ByteTCC时，只有参与TCC全局事务的service可以将事务分支传播到远程节点（即可以通过dubbo来执行远程调用），若service参与的不是TCC全局事务且发起dubbo远程调用时则抛出该异常。出现该问题的可能，有两种：    
 > 1) 触发全局事务创建的service（注意：可能不是发起dubbo调用的service）不是Compensable-Service，即没有标注@Compensable注解;    
-> 2) ByteTCC的事务配置没有生效，即业务系统启动的时候没有找到bytetcc.xml文件或没有成功引入bytetcc.xml文件。    
+> 2) ByteTCC的事务配置没有生效，即业务系统启动的时候没有找到bytetcc.xml文件或没有成功引入bytetcc.xml文件;    
+> **解决思路**：可在org.bytesoft.bytetcc.TransactionManagerImpl类中的begin()方法中打一个断点初步debug一下：i)如果未能进入该断点，确定问题为情况2; ii)如果在begin方法中执行的是普通事务流程分支，确定问题为情况1;

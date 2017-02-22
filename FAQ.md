@@ -18,3 +18,33 @@
 > 1) ByteTCC的事务配置没有生效，即业务系统启动的时候没有找到bytetcc.xml文件或没有成功引入bytetcc.xml文件;    
 > 2) 触发全局事务创建的service（注意：可能不是发起dubbo调用的service）不是Compensable-Service，即没有标注@Compensable注解;    
 > **解决思路**：可在org.bytesoft.bytetcc.TransactionManagerImpl类中的begin()方法中打一个断点初步debug一下：i)如果未能进入该断点，确定问题为情况1; ii)如果在begin方法中执行的是普通事务流程分支，确定问题为情况2;    
+
+#### 五、使用Spring Data JPA时出现"javax.persistence.TransactionRequiredException: Executing an update/delete query!"异常如何处理？
+> 该异常是由于hibernate没有对spring的JTA提供默认支持所致。处理方式如下：    
+> 1) 请咨询ByteTCC作者，如果ByteTCC的当前版本中提供了默认的支持，则使用默认支持的配置；    
+> 2) 如果ByteTCC尚未提供默认支持，请按如下方式进行操作；
+> 2.1) 创建类SpringJtaPlatform;    
+```java
+public class SpringJtaPlatform extends AbstractJtaPlatform {
+	private static final long serialVersionUID = 1L;
+	protected javax.transaction.TransactionManager locateTransactionManager() {
+		CompensableBeanFactory beanFactory = CompensableBeanRegistry.getInstance().getBeanFactory();
+		return (javax.transaction.TransactionManager) beanFactory.getTransactionManager();
+	}
+	protected javax.transaction.UserTransaction locateUserTransaction() {
+		return null;
+	}
+}
+```    
+> 2.2) 为LocalContainerEntityManagerFactoryBean添加hibernate.transaction.coordinator_class和hibernate.transaction.jta.platform属性；    
+```xml
+<bean id="......" class="org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean">
+	<property name="jpaProperties">
+		<props>
+			<prop key="hibernate.transaction.coordinator_class">jta</prop>
+			<prop key="hibernate.transaction.jta.platform">SpringJtaPlatform</prop>
+		</props>
+	</property>
+</bean>
+```
+> 注意：若按2.2配置时，引入bytetcc.xml的操作最好放在LocalContainerEntityManagerFactoryBean配置之前；

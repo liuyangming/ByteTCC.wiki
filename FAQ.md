@@ -22,7 +22,7 @@
 #### 五、使用Spring Data JPA时出现"javax.persistence.TransactionRequiredException: Executing an update/delete query!"异常如何处理？
 > 该异常是由于hibernate没有对spring的JTA提供默认支持所致。处理方式如下：    
 > 1) 请咨询ByteTCC作者，如果ByteTCC的当前版本中提供了默认的支持，则使用默认支持的配置；    
-> 2) 如果ByteTCC尚未提供默认支持，请按如下方式进行操作；
+> 2) 如果ByteTCC尚未提供默认支持，请按如下步骤进行配置；    
 > 2.1) 创建类SpringJtaPlatform;    
 ```java
 public class SpringJtaPlatform extends AbstractJtaPlatform {

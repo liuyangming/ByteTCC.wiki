@@ -20,8 +20,8 @@
 > **解决思路**：可在org.bytesoft.bytetcc.TransactionManagerImpl类中的begin()方法中打一个断点初步debug一下：i)如果未能进入该断点，确定问题为情况1; ii)如果在begin方法中执行的是普通事务流程分支，确定问题为情况2;    
 
 #### 五、使用Spring Data JPA & Hibernate时，出现"javax.persistence.TransactionRequiredException: Executing an update/delete query!"异常如何处理？
-> 该异常是由于hibernate没有对spring的JTA提供默认支持所致。处理方式如下：    
-> 1) 请咨询ByteTCC作者，如果ByteTCC的当前版本中提供了默认的支持，则使用默认支持的配置；    
+> 该异常是由于hibernate没有对spring的JtaPlatform提供默认支持所致。处理方式如下：    
+> 1) 请咨询ByteTCC作者（或查看用户指南文档），如果ByteTCC的当前版本中提供了默认的支持，则使用默认支持的配置；    
 > 2) 如果ByteTCC尚未提供默认支持，请按如下步骤进行配置；    
 > 2.1) 创建类SpringJtaPlatform;    
 ```java
@@ -42,7 +42,7 @@ public class SpringJtaPlatform extends AbstractJtaPlatform {
 	<property name="jpaProperties">
 		<props>
 			<prop key="hibernate.transaction.coordinator_class">jta</prop>
-			<prop key="hibernate.transaction.jta.platform">SpringJtaPlatform</prop>
+			<prop key="hibernate.transaction.jta.platform">${步骤2.1中定义的SpringJtaPlatform的全限类名}</prop>
 		</props>
 	</property>
 </bean>

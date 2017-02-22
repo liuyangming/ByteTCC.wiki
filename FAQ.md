@@ -19,7 +19,7 @@
 > 2) 触发全局事务创建的service（注意：可能不是发起dubbo调用的service）不是Compensable-Service，即没有标注@Compensable注解;    
 > **解决思路**：可在org.bytesoft.bytetcc.TransactionManagerImpl类中的begin()方法中打一个断点初步debug一下：i)如果未能进入该断点，确定问题为情况1; ii)如果在begin方法中执行的是普通事务流程分支，确定问题为情况2;    
 
-#### 五、使用Spring Data JPA时出现"javax.persistence.TransactionRequiredException: Executing an update/delete query!"异常如何处理？
+#### 五、使用Spring Data JPA & Hibernate时，出现"javax.persistence.TransactionRequiredException: Executing an update/delete query!"异常如何处理？
 > 该异常是由于hibernate没有对spring的JTA提供默认支持所致。处理方式如下：    
 > 1) 请咨询ByteTCC作者，如果ByteTCC的当前版本中提供了默认的支持，则使用默认支持的配置；    
 > 2) 如果ByteTCC尚未提供默认支持，请按如下步骤进行配置；    

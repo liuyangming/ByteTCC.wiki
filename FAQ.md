@@ -47,4 +47,4 @@ public class SpringJtaPlatform extends AbstractJtaPlatform {
 	</property>
 </bean>
 ```
-> 注意：若按2.2配置时，引入bytetcc.xml的操作最好放在LocalContainerEntityManagerFactoryBean配置之前；
+> **注意：若按情况2配置时，引入bytetcc.xml的操作最好放在步骤2.2的配置项之前**；

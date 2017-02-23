@@ -28,8 +28,9 @@
 public class SpringJtaPlatform extends AbstractJtaPlatform {
 	private static final long serialVersionUID = 1L;
 	protected javax.transaction.TransactionManager locateTransactionManager() {
-		CompensableBeanFactory beanFactory = CompensableBeanRegistry.getInstance().getBeanFactory();
-		return (javax.transaction.TransactionManager) beanFactory.getTransactionManager();
+		CompensableBeanRegistry registry = CompensableBeanRegistry.getInstance();
+		CompensableBeanFactory beanFactory = registry.getBeanFactory();
+		return beanFactory == null ? null : beanFactory.getTransactionManager();
 	}
 	protected javax.transaction.UserTransaction locateUserTransaction() {
 		return null;

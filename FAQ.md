@@ -48,4 +48,11 @@ public class SpringJtaPlatform extends AbstractJtaPlatform {
 	</property>
 </bean>
 ```
-> **注意：若按情况2配置时，引入bytetcc.xml的操作最好放在步骤2.2的配置项之前**；
+> **注意：若按情况2配置时，引入bytetcc.xml的操作最好放在步骤2.2的配置项之前**；    
+
+#### 六、为什么ByteTCC推荐使用注解而不是xml来配置声明式事务？
+> 使用注解方式来配置声明式事务，可以让开发者明确了解自己所编写的service是否参与事务以及使用何种传播级别参与事务；而使用xml方式配置时，开发者可能意识不到自己所编写的service参与事务的情况；    
+
+#### 七、我想使用xml来配置spring声明式事务，应该怎么处理？
+> 1) 0.3.0-RC4及之前版本：从bytetcc-core.xml文件中删除配置<bean class="org.bytesoft.bytetcc.supports.spring.TransactionConfigPostProcessor" />;    
+> 2) 0.3.0-RC4之后版本：从bytetcc.xml文件中删除配置<import resource="jta-annotation-config.xml" />；    

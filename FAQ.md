@@ -1,5 +1,3 @@
-## FAQ
-
 #### 一、ByteTCC为什么要基于事务管理器（TransactionManager）来实现TCC全局事务？
 > **1.1、首先，TCC事务既然属于事务处理范畴，使用TransactionManager来实现应该说是自然而然的思路；**    
 > **1.2、其次，Java平台中，主流的bean容器（如EJB、spring）都采用声明式事务机制来管理应用程序的事务，通过委托TransactionManager模块来管理事务，因此使用TransactionManager的实现方式可以作为独立模块与bean容器无缝衔接；**    

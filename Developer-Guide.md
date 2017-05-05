@@ -11,11 +11,7 @@
 6. TransactionLogger/CompensableLogger：事务日志部件；    
 
 ###### 1.2、执行原理介绍
-[[resources/communication.png]]    
-> 注意：图中的ConfirmX、ServiceY、ConfirmY均与ServiceX一样，由两部分组成：proxy为bean容器为service提供的封装类; BeanX为service的实际实现类。    
-
-说明：    
-
+[[resources/arch.png]]      
 
 #### 二、本地事务管理
 // TODO 待补充    

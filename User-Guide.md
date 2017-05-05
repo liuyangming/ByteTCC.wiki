@@ -61,9 +61,9 @@ public class AccountServiceImpl implements IAccountService {
 }
 ```
 通过@Compensable注解定义的service为可补偿型service。@Compensable注解需要定义三个参数：    
-1）interfaceClass，必需。该值用于指定confirm/cancel针对的业务接口，该接口同时被用于校验confirm/confirm实现类。confirm/cancel实现类如果没有实现该业务接口则会被认为无效；    
+1）interfaceClass，必需。该值用于指定confirm/cancel针对的业务接口，该接口同时被用于校验confirm/cancel实现类。confirm/cancel实现类如果没有实现该业务接口则会被认为无效；    
 2）confirmableKey，可选。该值用于指定confirm实现类在容器中的beanId，若没有confirm逻辑则不必指定；    
-3）cancellableKey，可选。该值用于指定cancel实现类在容器中的beanId，若没有cancel逻辑则不必指定；    
+3）cancellableKey，可选。该值用于指定cancel实现类在容器中的beanId，若没有cancel逻辑则不必指定；注意：若try阶段执行了写操作则必须有相应的取消逻辑；    
 
 ###### 3.2、confirm实现类
 ```java
@@ -171,7 +171,7 @@ public class AccountServiceImpl implements IAccountService, CompensableContextAw
 > 1） Confirm/Cancel阶段仅可以获取变量，而不能再新建/更新/删除变量；    
 > 2） 如果confirm/cancel阶段想知道其对应的try阶段是否执行成功，可以通过CompensableContext.isCurrentCompensableServiceTried()获知。    
 
-#### 四、可补偿型业务服的幂等性说明
+#### 四、可补偿型业务服务的幂等性说明
 **ByteTCC不要求service的实现逻辑具有幂等性**。事实上，ByteTCC也不推荐在业务层面保障业务操作幂等性，因为在业务层面实现幂等性，其复杂度非常高。因此ByteTCC在实现时也做了这方面的考虑。ByteTCC在TCC事务提交/回滚时，虽然也可能会多次调用confirm/cancel方法，但是ByteTCC可以确保每个confirm/cancel方法仅被"执行并提交"一次。所以，在使用ByteTCC时可以仅关注业务逻辑，而不必考虑事务相关的细节。    
 
 ###### 4.1、 “仅执行并提交一次”的说明：
@@ -190,7 +190,6 @@ public class AccountServiceImpl implements IAccountService, CompensableContextAw
 > 注意：    
 > 1）相对于TCC模式模式，业务补偿模式并不需要Confirm操作；    
 > 2）并非所有的业务操作，都能提供出相应的反向操作；    
-> 3）全局事务回滚时执行取消操作，造成当前TCC事务（无效事务）相对普通事务而言，占用了更多资源（如，Try阶段/Cancel阶段都需要操作数据库）;    
 
 #### 七、ByteTCC对dubbo集群的支持
 ByteTCC支持dubbo集群环境。当consumer端向provider端（集群环境）发起请求时，ByteTCC使用random负载均衡策略将请求随机发送到一个provider实例上。    

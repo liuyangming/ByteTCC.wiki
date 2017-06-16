@@ -17,7 +17,7 @@
 1. 在每个参与tcc事务的数据库中创建bytejta表（ddl见bytetcc-supports.jar/bytetcc.sql）；
 1. 可补偿型服务的Try/Confirm/Cancel实现类的方法必须定义Transactional注解，且propagation必须是Required, RequiresNew, Mandatory中的一种（即业务代码必须参与事务，从0.3.0开始强制要求）；
 
-## 一、配置ByteTCC
+## 二、配置ByteTCC
 #### 2.1、使用Spring Cloud
 ###### 2.1.1、引入ByteTCC配置
     

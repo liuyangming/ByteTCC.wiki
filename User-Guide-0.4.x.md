@@ -130,4 +130,4 @@ public class AccountServiceCancel implements IAccountService {
 }
 ```
 
-若您需要更多介绍，请参考0.3.x版本的[用户指南](https://github.com/liuyangming/ByteTCC/wiki/User-Guide)。
+### 本文档仅介绍0.4.x版本的新增特性，若您想更多了解ByteTCC，请参考0.3.x版本的[用户指南](https://github.com/liuyangming/ByteTCC/wiki/User-Guide)。

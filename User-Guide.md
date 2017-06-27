@@ -192,17 +192,16 @@ public class AccountServiceImpl implements IAccountService, CompensableContextAw
 > 2）并非所有的业务操作，都能提供出相应的反向操作；    
 
 #### 七、ByteTCC对dubbo集群的支持
-ByteTCC支持dubbo集群环境。当consumer端向provider端（集群环境）发起请求时，ByteTCC使用random负载均衡策略将请求随机发送到一个provider实例上。    
 ByteTCC计划对负载均衡的支持粒度，可分为两种：a、按事务进行负载均衡；b、按请求进行负载均衡。    
 
 ###### 7.1、按事务进行负载均衡
-在某个事务内，consumer端应用app1首次向provider端应用app2（集群环境）发起请求时，ByteTCC使用random负载均衡策略将其随机分发到一个app2实例（如inst2）；后续app1在该事务内再次向app2发起请求时，将始终落在inst2（即首次请求的处理实例）上。    
+在某个事务T内，consumer端应用app1首次向provider端应用app2（集群环境）发起请求时，ByteTCC使用random负载均衡策略将其随机分发到一个app2实例（如inst2）；后续app1在该事务T内再次向app2发起请求时，将始终落在inst2（即首次请求的处理实例）上。    
 
 > 注意    
 > 1）ByteTCC 0.3.0-alpha版本默认支持“按事务进行负载均衡”的特性。    
 
 ###### 7.2、按请求进行负载均衡
-consumer端应用app1首次向provider端应用app2（集群环境）发起请求时，ByteTCC始终按random负载均衡策略将其随机分发到一个app2实例。    
+consumer端应用app1向provider端应用app2（集群环境）发起请求时，ByteTCC始终按业务系统指定的负载均衡策略将请求分发到一个app2实例。    
 
 > 注意    
 > 1）ByteTCC 0.3.0-alpha版本暂不提供“按请求进行负载均衡”的特性，如果您希望使用该特性，请联系bytefox@126.com。    

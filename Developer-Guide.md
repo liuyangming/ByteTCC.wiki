@@ -1,7 +1,7 @@
 
 #### 一、整体设计
 ###### 1.1、模块依赖关系
-[[resources/modules.png]]    
+TODO    
 说明：    
 1. ByteTCC包含ByteJTA事务管理器、ByteTCC事务管理器两个模块，其中：ByteJTA事务管理器用于管理普通事务；ByteTCC事务管理器用于管理TCC全局事务；    
 2. ByteJTA & ByteTCC都包含TransactionManager、TransactionCoordinator/CompensableCoordinator、TransactionRecover、TransactionLogger/CompensableLogger等部件；    

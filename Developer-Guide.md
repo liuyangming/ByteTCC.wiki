@@ -15,10 +15,12 @@
 [[resources/arch.png]]      
 
 #### 二、本地事务管理
-// TODO 待补充    
+[[resources/localtx.png]]    
+// TODO 说明待补充    
 
 #### 三、全局事务管理
-// TODO 待补充    
+[[resources/globaltx.png]]    
+// TODO 说明待补充    
 
 #### 四、集群支持
 // TODO 待补充    

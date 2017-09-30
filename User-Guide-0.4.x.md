@@ -1,4 +1,4 @@
-### **注意**：本文档仅介绍和Spring Cloud集成相关内容，如需使用dubbo，请参考0.3.x版本的[用户指南](https://github.com/liuyangming/ByteTCC/wiki/User-Guide)。
+### **注意**：本文档仅介绍0.4.x版本的新增特性，若您想更多了解ByteTCC，请参考0.3.x版本的[用户指南](https://github.com/liuyangming/ByteTCC/wiki/User-Guide)。
 
 ## 一、使用约束
 1. 仅支持使用@Transactional来配置事务，而不能通过xml来配置事务；

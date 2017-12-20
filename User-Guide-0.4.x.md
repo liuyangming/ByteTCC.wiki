@@ -11,7 +11,8 @@
 
 #### 1.2、使用Spring Cloud的约束
 1. 服务提供方Controler必须添加@Compensable注解；
-2. 不允许对Feign/Ribbon/RestTemplate等HTTP请求自行进行封装，但允许拦截；
+1. 不允许对Feign/Ribbon/RestTemplate等HTTP请求自行进行封装，但允许拦截；
+1. 如果需要定制instanceId, 格式必须为${ip}:${自行指定}:${port}；
 
 #### 1.3、使用Dubbo的约束
 1. 当前版本强制要求必须使用xml文件来配置dubbo；
@@ -29,6 +30,10 @@
     
 ```java
 @ImportResource({ "classpath:bytetcc-supports-springcloud.xml" })
+```
+
+```java
+@Import(SpringCloudConfiguration.class)
 ```
 
 ###### 2.1.2、Dubbo引入ByteTCC配置

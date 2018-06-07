@@ -68,3 +68,9 @@ public class SpringJtaPlatform extends AbstractJtaPlatform {
 	</persistence-unit>
 </persistence>
 ```
+#### 九、使用SpringCloud时，为什么强制在Controller上加注@Compensable注解？
+> ByteTCC倾向于认为，使用SpringCloud时提供服务的是Controller，因此Controller加注@Compensable是自然而然的事情。    
+> 相反，如果不在Controller上加注@Compensable，而是在它调用的Service上加，则会出现如下的二义性问题：    
+> 1、该Controller不接受远程事务传播时，它调用的Service为主事务发起方，此时，Controller不参与全局事务，Controller中所做的操作与Service中的操作不在一个全局事务中。    
+> 2、该Controller接受远程事务传播时，Controller及它调用的Service为事务参与方，此时，Controller中所做的操作与Service中的操作在同一个全局事务中。    
+> 因此，就带来一个问题，在写这个Controller和Service时，怎么知道这二者的操作到底是在一个全局事务中，还是不在一个全局事务中呢？    

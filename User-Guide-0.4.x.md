@@ -332,10 +332,10 @@ public class AccountServiceImpl implements IAccountService, CompensableContextAw
 > 2）TCC模式无法保障Confirm操作一定会成功，失败的原因可能是由业务逻辑错误，或者数据不正确所致；    
 > 3）TCC模式相对业务补偿模式，占用了更多资源（如Try阶段/Confirm阶段都需要操作数据库）；    
 
-## 六、业务补偿模式
-使用一个反向的业务操作，来撤销先前的业务操作，以此来保障事务一致性。ByteTCC提供业务补偿模式支持。    
+## 六、saga模式
+使用一个反向的业务操作，来撤销先前的业务操作，以此来保障事务一致性。ByteTCC提供saga模式支持。    
 > 注意：    
-> 1）相对于TCC模式模式，业务补偿模式并不需要Confirm操作；    
+> 1）相对于TCC模式模式，saga模式并不需要Confirm操作；    
 > 2）并非所有的业务操作，都能提供出相应的反向操作；    
 
 ## 七、ByteTCC对Spring Cloud/Dubbo集群的支持

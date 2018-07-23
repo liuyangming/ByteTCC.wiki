@@ -22,10 +22,9 @@
 、cluster必须为failfast；d、retries必须为0；e、group必须为org.bytesoft.bytetcc；
 1. 定义dubbo服务消费者时（\<dubbo:reference />）：a、filter必须为compensable；b、loadbalance必须为compensable；c
 、cluster必须为failfast；d、retries必须为0；e、group必须为org.bytesoft.bytetcc；
+1. 通过url来配置\<dubbo:service />时，url的ip、port需要是dubbo发现机制发现的可选地址中的一个；
 
-
-## 二、配置ByteTCC
-#### 2.1、引入ByteTCC配置
+## 二、配置ByteTCC#### 2.1、引入ByteTCC配置
 ###### 2.1.1、Spring Cloud引入ByteTCC配置
     
 ```java

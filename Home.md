@@ -14,3 +14,7 @@ Welcome to the ByteTCC wiki!
 ### 3.2、 0.4.x版本
 * [用户指南](https://github.com/liuyangming/ByteTCC/wiki/User-Guide-0.4.x)
 * [开发指南](https://github.com/liuyangming/ByteTCC/wiki/Developer-Guide)
+
+### 3.3、 0.5.x版本
+* [用户指南](https://github.com/liuyangming/ByteTCC/wiki/User-Guide-0.5.x)
+* [开发指南](https://github.com/liuyangming/ByteTCC/wiki/Developer-Guide)

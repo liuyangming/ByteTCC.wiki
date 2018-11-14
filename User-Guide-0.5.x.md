@@ -312,15 +312,18 @@ ByteTCC计划对负载均衡的支持粒度，可分为两种：a、按事务进
 #### 7.1、按事务进行负载均衡
 在某个事务T内，consumer端应用app1首次向provider端应用app2（集群环境）发起请求时，ByteTCC使用random负载均衡策略将其随机分发到一个app2实例（如inst2）；后续app1在该事务T内再次向app2发起请求时，将始终落在inst2（即首次请求的处理实例）上。    
 
-> 注意    
-> 1）ByteTCC 0.4.x版本默认支持“按事务进行负载均衡”的特性。    
-
+> 说明    
+> 1）使用SpringCloud，需导入SpringCloudSecondaryConfiguration配置类；    
+> 2）使用Dubbo，需导入DubboSecondaryConfiguration配置类；    
+> 3）使用SpringBoot，需导入SpringBootSecondaryConfiguration配置类。    
 
 #### 7.2、按请求进行负载均衡
 consumer端应用app1向provider端应用app2（集群环境）发起请求时，ByteTCC始终按业务系统指定的负载均衡策略将请求分发到一个app2实例。    
 
-> 注意    
-> 1）ByteTCC 0.5.x版本默认支持“按请求进行负载均衡”的特性。    
+> 说明    
+> 1）使用SpringCloud，需导入SpringCloudConfiguration配置类；    
+> 2）使用Dubbo，需导入DubboSupportConfiguration配置类；    
+> 3）使用SpringBoot，需导入SpringBootConfiguration配置类。    
 
 ## 八、ByteTCC对长事务的支持
 ByteTCC使用org.bytesoft.compensable.UserCompensable接口来处理长事务。    

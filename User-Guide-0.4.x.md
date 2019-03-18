@@ -20,9 +20,9 @@
 1. 必须且仅可指定一个\<dubbo:application name="..." />元素，其name不能为空，且必须唯一；
 1. 必须且仅可指定一个\<dubbo:protocol port="..." />元素，其port不能为空，也不能为-1；
 1. 定义dubbo服务提供者时（\<dubbo:service />）：a、filter必须为compensable；b、loadbalance必须为compensable；c
-、cluster必须为failfast；d、retries必须为0；e、group必须为org.bytesoft.bytetcc；
+、cluster必须为failfast；d、retries必须为-1；e、group必须为org.bytesoft.bytetcc；
 1. 定义dubbo服务消费者时（\<dubbo:reference />）：a、filter必须为compensable；b、loadbalance必须为compensable；c
-、cluster必须为failfast；d、retries必须为0；e、group必须为org.bytesoft.bytetcc；
+、cluster必须为failfast；d、retries必须为-1；e、group必须为org.bytesoft.bytetcc；
 1. 通过url来配置\<dubbo:service />时，url的ip、port需要是dubbo发现机制发现的可选地址中的一个；
 
 ## 二、配置ByteTCC#### 2.1、引入ByteTCC配置

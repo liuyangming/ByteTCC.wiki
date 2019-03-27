@@ -1,5 +1,8 @@
-If you've found byteTCC useful, and would like to support future development of byteTCC, please consider donating.
+If you've found byteTCC useful, and would like to support future development of byteTCC, please consider donating. Funds are accepted via WeiXin or Alipay, any amount is appreciated.
 
-[[resources/donation/liuyangming@weixin.png]]
+<p align="center">WeiXin</p>
+<p align="center">[[resources/donation/liuyangming@weixin.png]]</p>
 
-[[resources/donation/liuyangming@alipay.png]]
+
+<p align="center">Alipay</p>
+<p align="center">[[resources/donation/liuyangming@alipay.png]]</p>

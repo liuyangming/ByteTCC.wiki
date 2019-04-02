@@ -13,15 +13,16 @@
 1. 服务提供方Controler必须添加@Compensable注解；
 1. 不允许对Feign/Ribbon/RestTemplate等HTTP请求自行进行封装，但允许拦截；
 1. 如果需要定制instanceId, 格式必须为${ip}:${自行指定}:${port}；
+1. 0.4.x版本仅支持Spring Boot 1.x、Spring Cloud 1.x版本；
 
 #### 1.3、使用Dubbo的约束
 1. 当前版本强制要求必须使用xml文件来配置dubbo；
 1. 必须且仅可指定一个\<dubbo:application name="..." />元素，其name不能为空，且必须唯一；
 1. 必须且仅可指定一个\<dubbo:protocol port="..." />元素，其port不能为空，也不能为-1；
 1. 定义dubbo服务提供者时（\<dubbo:service />）：a、filter必须为compensable；b、loadbalance必须为compensable；c
-、cluster必须为failfast；d、retries必须为0；e、group必须为org.bytesoft.bytetcc；
+、cluster必须为failfast；d、retries必须为-1；e、group必须为org.bytesoft.bytetcc；
 1. 定义dubbo服务消费者时（\<dubbo:reference />）：a、filter必须为compensable；b、loadbalance必须为compensable；c
-、cluster必须为failfast；d、retries必须为0；e、group必须为org.bytesoft.bytetcc；
+、cluster必须为failfast；d、retries必须为-1；e、group必须为org.bytesoft.bytetcc；
 1. 通过url来配置\<dubbo:service />时，url的ip、port需要是dubbo发现机制发现的可选地址中的一个；
 
 ## 二、配置ByteTCC#### 2.1、引入ByteTCC配置

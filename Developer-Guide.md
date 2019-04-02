@@ -3,13 +3,14 @@
 ###### 1.1、模块设计
 [[resources/module.png]]    
 组件说明：    
-1. TCC事务管理模块：实现JTA规范的TransactionManager，供Spring容器直接调用，负责Spring容器中声明式事务的commit、rollback、suspend、resume等管理操作；    
-1. TCC事务分支协调者：实现RemoteCoordinator接口。由RPC自定义拦截器（客户端）调度，提供远程事务分支管理接入入口；    
-1. 本地事务分支协调者：实现RemoteCoordinator接口。由TCC事务管理器调度，提供本地事务管理接入入口；    
-1. 本地事务管理模块：负责管理本节点中的本地事务管理；    
-1. 事务日志存取模块：负责事务日志的存储及读取；    
-1. 事务恢复处理模块：负责未完成事务的数据恢复、状态判定并向事务管理模块提供事务完成方向建议；    
-1. RPC模块：提供远程调用服务支持；<strong>ByteTCC通过其支持的自定义拦截器机制实现事务上下文的传播</strong>；    
+1. TCC服务：由实现业务接口的三个实现类（业务实现类，确认实现类，取消实现类）一起构成一个TCC型服务；    
+1. 业务代理逻辑：TCC服务的业务实现类，在spring容器中注册为bean之后，由Spring容器创建的AOP代理对象。该类与业务实现类实现相同的业务接口，spring容器基于该代理实现请求拦截以及事务控制；    
+1. CompensableManager(TCC全局事务管理器)：实现JTA规范的TransactionManager，供Spring容器直接调用，负责Spring容器中声明式事务的commit、rollback、suspend、resume等管理操作；    
+1. CompensableTransaction：负责全局事务相关的处理逻辑，实现TransactionListener接口，在ByteJTA本地事务commit/rollback本地事务时会接收到相应的通知及状态；    
+1. CompensableCoordinator(TCC分支事务协调者)：实现TransactionParticipant接口。由RPC自定义拦截器（客户端）调度，提供远程事务分支管理接入入口；    
+1. ByteJTA：实现TransactionManager & TransactionParticipant接口。由ByteTCC调度，提供本地事务管理接入入口；    
+1. CompensableLogger(事务日志管理模块)：负责事务日志的存储及读取；    
+1. TransactionRecovery(事务恢复处理模块)：负责未完成事务的数据恢复、状态判定并向事务管理模块提供事务完成方向建议；    
 
 ###### 1.2、执行原理介绍
 [[resources/arch.png]]      

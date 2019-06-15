@@ -432,3 +432,23 @@ org:
 ```
 
 > 注意：xxx.RuleImpl需要实现org.bytesoft.bytetcc.supports.springcloud.rule.CompensableRule接口。    
+
+## 十一、ByteTCC对数据源的自动装配
+#### 11.1、自动装配
+从0.5.x开始，byteTCC默认会自动将配置的数据源封装到LocalXADataSource，不再需要象0.4.x版本那样需要手工封装。    
+
+#### 11.1、手工装配
+对于象HiKariCP等少部分存在兼容缺陷的连接池管理框架，需要和0.4.x版本一样使用手工装配。
+```java
+	@Bean(name = "dataSource")
+	public DataSource getDataSource() {
+		LocalXADataSource dataSource = new LocalXADataSource();
+		dataSource.setDataSource(this.invokeGetDataSource());
+		return dataSource;
+	}
+
+	public DataSource invokeGetDataSource() {
+	    // ......
+	}
+```
+> 使用手工装配时，需要配置属性org.bytesoft.bytetcc.datasource.autoconfig=false。
